@@ -3,20 +3,23 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
-// 🔥 Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyDDbRtiAJDZny9bxf2doLM4VGefdh6_ATQ",
-  authDomain: "chakraa-bus-tracker-gps.firebaseapp.com",
-  databaseURL:
-    "https://chakraa-bus-tracker-gps-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "chakraa-bus-tracker-gps",
-  storageBucket: "chakraa-bus-tracker-gps.appspot.com",
-  messagingSenderId: "107267482219",
-  appId: "1:107267482219:web:0f1b45be0df4813194072e",
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-// ✅ Prevent re-initialization (VERY IMPORTANT in Expo)
+if (!firebaseConfig.apiKey || !firebaseConfig.databaseURL || !firebaseConfig.projectId) {
+  throw new Error(
+    "Missing Firebase configuration. Copy driver/.env.example to driver/.env and set EXPO_PUBLIC_FIREBASE_* variables."
+  );
+}
+
+// Prevent re-initialization in Expo fast refresh
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// ✅ Export database (THIS NAME MUST MATCH YOUR IMPORTS)
 export const database = getDatabase(app);
